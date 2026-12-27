@@ -1,5 +1,7 @@
 # vim-pair-pressure
 
+English | [French](README.fr.md)
+
 **Brackets, quotes and tags closed as you type**, in JSON, YAML, TOML, XML,
 HTML, templates, or everywhere. For every Vim from 8.0 on.
 

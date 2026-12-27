@@ -1,0 +1,128 @@
+*pairpressure.txt*  Parentheses, guillemets et balises fermes en tapant.
+
+Auteur :  Alexiisgrd
+Licence : MIT (voir le fichier LICENSE)
+Besoin :  Vim 8.0 ou plus recent
+
+==============================================================================
+SOMMAIRE                                               *pairpressure-contents*
+
+  1. Introduction ............................ |pairpressure-intro|
+  2. Parentheses et guillemets ............... |pairpressure-brackets|
+  3. Balises ................................. |pairpressure-tags|
+  4. Utilisation ............................. |pairpressure-usage|
+  5. Options ................................. |pairpressure-options|
+  6. Venir de vim-coolor ..................... |pairpressure-coolor|
+  7. Limites ................................. |pairpressure-limits|
+
+==============================================================================
+1. INTRODUCTION                                           *pairpressure-intro*
+
+En mode insertion, le plugin ajoute ce qui ferme une parenthese, un guillemet
+ou une balise. Il marche dans les fichiers ou c'est le plus utile, ceux de
+donnees, XML, HTML et les modeles de pages, et dans tous les autres si vous
+voulez (|g:pairpressure_filetypes|).
+
+==============================================================================
+2. PARENTHESES ET GUILLEMETS                           *pairpressure-brackets*
+
+  (  [  {    insere la paire : (|) -- pas devant un mot, pour que "(" tape
+             devant "mot" donne "(mot".
+  )  ]  }    passe par-dessus le caractere fermant quand c'est le suivant.
+  "  '       insere la paire, ou passe par-dessus le guillemet fermant. Un
+             ' apres une lettre est une apostrophe : "l'eau" reste ainsi.
+  <BS>       dans une paire vide, efface les deux : ( | ) -> |.
+  <CR>       entre {} [] () ou entre <tag> et </tag>, ouvre une ligne vide
+             entre les deux, indentee :
+               {|}   ->   {
+                            |
+                          }
+             Quand le menu de completion est affiche, <CR> accepte le choix.
+             Quand vous avez votre propre raccourci <CR>, il est garde.
+
+Le curseur se deplace avec |i_CTRL-G_U| : l'annulation et "." marchent comme
+d'habitude.
+
+==============================================================================
+3. BALISES                                                 *pairpressure-tags*
+
+Dans les tampons XML, SVG, HTML et XHTML, et dans les modeles faits de HTML
+(Vue, Svelte, Astro, Handlebars, Twig, Jinja, EJS, Blade, Razor...) :
+
+  >          a la fin d'une balise ouvrante, ajoute la balise fermante apres
+             le curseur : <item id="1">|</item>. Mais pas pour :
+             - une balise qui se ferme elle-meme : <br/> ;
+             - les elements vides de HTML : <br>, <img>, <input>, <meta>... ;
+             - un ">" dans une valeur : <a title="1 > 0"> ;
+             - les commentaires, <![CDATA[...]]>, <?...?>, <!DOCTYPE ...>, le
+               CSS et le JavaScript ;
+             - une balise deja fermee juste apres le curseur.
+  </         complete la balise fermante du dernier element ouvert :
+               <list>
+                 <item>x</item>
+                 </|      ->      </list>|
+             Seule sur sa ligne, la balise fermante est indentee de nouveau
+             par le script d'indentation du type de fichier. Tape juste
+             devant une balise fermante deja la, il passe par-dessus.
+
+==============================================================================
+4. UTILISATION                                            *pairpressure-usage*
+
+                                                               *:PairPressure*
+:PairPressure           L'arreter, ou le remettre en marche, dans le tampon
+                        courant. Marche dans tous les types de fichiers.
+
+                                                        *<Plug>(pairpressure)*
+<Plug>(pairpressure)    Raccourci du mode normal qui lance |:PairPressure|.
+
+Une touche que vous avez vous-meme reglee en mode insertion est laissee comme
+elle est.
+
+==============================================================================
+5. OPTIONS                                              *pairpressure-options*
+
+Reglez-les dans votre vimrc, ou dans le menu de vim-tuner (:Tuner) si vous
+l'avez.
+                                                      *pairpressure#refresh()*
+Apres un changement a la main, appelez pairpressure#refresh() pour les tampons
+ouverts.
+
+                                                      *g:pairpressure_enabled*
+g:pairpressure_enabled  Fermer les parentheses, les guillemets et les balises.
+                        Defaut : 1
+
+                                                     *g:pairpressure_brackets*
+g:pairpressure_brackets Fermer les parentheses et les guillemets. Defaut : 1
+
+                                                         *g:pairpressure_tags*
+g:pairpressure_tags     Fermer les balises. Defaut : 1
+
+                                                    *g:pairpressure_filetypes*
+g:pairpressure_filetypes
+                        Les types de fichiers ou il marche. ['*'] : tous, le
+                        code compris. Defaut : json, jsonc, json5, jsonl,
+                        yaml, toml, dosini, cfg, editorconfig, jproperties,
+                        dotenv, xml, svg, html, xhtml, xslt, xsd, vue, svelte,
+                        astro, handlebars, mustache, twig, jinja, ejs, blade,
+                        razor, aspx, velocity et freemarker. Pour en ajouter :
+                        >
+
+    let g:pairpressure_filetypes = pairpressure#filetypes() + ['lua', 'c']
+<
+==============================================================================
+6. VENIR DE VIM-COOLOR                                   *pairpressure-coolor*
+
+C'etait une partie de vim-coolor. Ses reglages g:coolor_pairs et g:coolor_tags
+marchent toujours, et :CoolorToggle est maintenant |:PairPressure|. Avec un
+vim-coolor plus ancien qui ferme encore les parentheses, rien n'est ferme deux
+fois.
+
+==============================================================================
+7. LIMITES                                               *pairpressure-limits*
+
+- Dans tous les types de fichiers, avec ['*'], un guillemet est ferme meme la
+  ou le langage l'utilise seul, comme les commentaires de Vim script.
+- Les touches ne sont pas actives quand 'paste' l'est : c'est ainsi que Vim
+  fonctionne.
+
+ vim:tw=78:ts=8:ft=help:norl:

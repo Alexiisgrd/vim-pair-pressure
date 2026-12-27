@@ -33,16 +33,21 @@ if !exists('g:tuner_registry')
 endif
 let g:tuner_registry['vim-pair-pressure'] = {
       \ 'description': 'Closes brackets, quotes and tags as you type (:PairPressure).',
+      \ 'description_fr': 'Ferme les parentheses, les guillemets et les balises pendant la saisie (:PairPressure).',
       \ 'options': [
       \   {'name': 'pairpressure_enabled', 'type': 'bool', 'default': 1, 'on_change': 'pairpressure#refresh',
-      \    'description': 'Close brackets, quotes and tags. :PairPressure is for one buffer.'},
+      \    'description': 'Close brackets, quotes and tags. :PairPressure is for one buffer.',
+      \    'description_fr': 'Fermer parentheses, guillemets et balises. :PairPressure vaut pour un seul tampon.'},
       \   {'name': 'pairpressure_brackets', 'type': 'bool', 'default': 1, 'on_change': 'pairpressure#refresh',
-      \    'description': 'Close ( [ { " '' as you type, step over the closing one.'},
+      \    'description': 'Close ( [ { " '' as you type, step over the closing one.',
+      \    'description_fr': 'Fermer ( [ { " '' pendant la saisie, passer par-dessus le caractere fermant.'},
       \   {'name': 'pairpressure_tags', 'type': 'bool', 'default': 1, 'on_change': 'pairpressure#refresh',
-      \    'description': 'XML, HTML, SVG and templates: > adds the closing tag, </ completes it.'},
+      \    'description': 'XML, HTML, SVG and templates: > adds the closing tag, </ completes it.',
+      \    'description_fr': 'XML, HTML, SVG et modeles : > ajoute la balise fermante, </ la complete.'},
       \   {'name': 'pairpressure_filetypes', 'type': 'expr', 'default': pairpressure#filetypes(),
       \    'on_change': 'pairpressure#refresh',
-      \    'description': 'The file types where it works. [''*'']: all of them, code included.'},
+      \    'description': 'The file types where it works. [''*'']: all of them, code included.',
+      \    'description_fr': 'Les types de fichiers ou il marche. [''*''] : tous, le code compris.'},
       \ ]}
 
 let &cpo = s:save_cpo
