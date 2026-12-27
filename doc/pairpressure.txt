@@ -1,0 +1,120 @@
+*pairpressure.txt*  Brackets, quotes and tags closed as you type.
+
+Author:  Alexiisgrd
+License: MIT (see the LICENSE file)
+Requires: Vim 8.0 or later
+
+==============================================================================
+CONTENTS                                               *pairpressure-contents*
+
+  1. Introduction ........................... |pairpressure-intro|
+  2. Brackets and quotes .................... |pairpressure-brackets|
+  3. Tags ................................... |pairpressure-tags|
+  4. Usage .................................. |pairpressure-usage|
+  5. Options ................................ |pairpressure-options|
+  6. Coming from vim-coolor ................. |pairpressure-coolor|
+  7. Limits ................................. |pairpressure-limits|
+
+==============================================================================
+1. INTRODUCTION                                           *pairpressure-intro*
+
+In Insert mode, the plugin adds what closes a bracket, a quote or a tag. It
+works in the files where it is the most useful, those of data, XML, HTML and
+templates, and in any other one if you want (|g:pairpressure_filetypes|).
+
+==============================================================================
+2. BRACKETS AND QUOTES                                 *pairpressure-brackets*
+
+  (  [  {    insert the pair: (|) -- not before a word, so that "(" typed
+             before "word" gives "(word".
+  )  ]  }    step over the closing character when it is the next one.
+  "  '       insert the pair, or step over the closing quote. A single
+             quote after a letter is an apostrophe: "don't" stays as it is.
+  <BS>       between an empty pair, delete both: ( | ) -> |.
+  <CR>       between {} [] () or between <tag> and </tag>, open an empty
+             line between them, indented:
+               {|}   ->   {
+                            |
+                          }
+             When the completion menu is shown, <CR> accepts the item.
+             When you have your own <CR> mapping, it is left alone.
+
+The cursor moves with |i_CTRL-G_U|, so undo and "." work as usual.
+
+==============================================================================
+3. TAGS                                                    *pairpressure-tags*
+
+In XML, SVG, HTML and XHTML buffers, and in the templates made of HTML (Vue,
+Svelte, Astro, Handlebars, Twig, Jinja, EJS, Blade, Razor...):
+
+  >          at the end of an opening tag, add the closing tag after the
+             cursor: <item id="1">|</item>. Not for:
+             - a tag that closes itself: <br/>;
+             - the void elements of HTML: <br>, <img>, <input>, <meta>...;
+             - a ">" in a value: <a title="1 > 0">;
+             - comments, <![CDATA[...]]>, <?...?>, <!DOCTYPE ...>, CSS and
+               JavaScript;
+             - a tag already closed right after the cursor.
+  </         complete the closing tag of the innermost open element:
+               <list>
+                 <item>x</item>
+                 </|      ->      </list>|
+             Alone on its line, the closing tag is indented again by the
+             indent script of the file type. Typed just before a closing tag
+             that is already there, it steps over it.
+
+==============================================================================
+4. USAGE                                                  *pairpressure-usage*
+
+                                                               *:PairPressure*
+:PairPressure           Turn it off, or on again, in the current buffer. It
+                        works in any file type.
+
+                                                        *<Plug>(pairpressure)*
+<Plug>(pairpressure)    Normal mode mapping that runs |:PairPressure|.
+
+A key that you mapped yourself in Insert mode is left as it is.
+
+==============================================================================
+5. OPTIONS                                              *pairpressure-options*
+
+Set them in your vimrc, or in the menu of vim-tuner (:Tuner) if you have it.
+                                                      *pairpressure#refresh()*
+After a change by hand, call pairpressure#refresh() for the open buffers.
+
+                                                      *g:pairpressure_enabled*
+g:pairpressure_enabled  Close brackets, quotes and tags. Default: 1
+
+                                                     *g:pairpressure_brackets*
+g:pairpressure_brackets
+                        Close brackets and quotes. Default: 1
+
+                                                         *g:pairpressure_tags*
+g:pairpressure_tags     Close tags. Default: 1
+
+                                                    *g:pairpressure_filetypes*
+g:pairpressure_filetypes
+                        The file types where it works. ['*']: all of them,
+                        code included. Default: json, jsonc, json5, jsonl,
+                        yaml, toml, dosini, cfg, editorconfig, jproperties,
+                        dotenv, xml, svg, html, xhtml, xslt, xsd, vue, svelte,
+                        astro, handlebars, mustache, twig, jinja, ejs, blade,
+                        razor, aspx, velocity and freemarker. To add some: >
+
+    let g:pairpressure_filetypes = pairpressure#filetypes() + ['lua', 'c']
+<
+==============================================================================
+6. COMING FROM VIM-COOLOR                                *pairpressure-coolor*
+
+This was a part of vim-coolor. Its settings g:coolor_pairs and g:coolor_tags
+still work, and :CoolorToggle is now |:PairPressure|. With an older vim-coolor
+that still closes brackets, nothing is closed twice.
+
+==============================================================================
+7. LIMITS                                                *pairpressure-limits*
+
+- In every file type, with ['*'], a quote is closed even where the language
+  uses it alone, such as the comments of Vim script.
+- The keys are not mapped while 'paste' is set: this is how Vim works.
+
+ vim:tw=78:ts=8:ft=help:norl:
